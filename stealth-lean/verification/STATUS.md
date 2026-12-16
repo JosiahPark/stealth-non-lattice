@@ -1,6 +1,6 @@
 # Lean verification status: PASS
 
-Checked 2026-11-25 06:45 UTC at commit `95e07797ab75`.
+Checked 2026-12-16 21:07 UTC at commit `bbe789c8fd0c`.
 
 - Build: ok
 - Theorems verified with standard axioms only: 300 of 300
