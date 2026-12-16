@@ -7,7 +7,7 @@ J. Park, *Hadamard configurations and sharp cubic-period bounds for stealth in d
 
 [![Roadmap: which results of the paper are proved in Lean, and the status of every work item](stealth-lean/docs/roadmap.svg)](stealth-lean/ROADMAP.md)
 
-**[Interactive map](https://claude.ai/artifact/FhkMghsQM4tqQxUNSNoc6P)** (external link, claude.ai): the same roadmap, where selecting an item shows its full
+**[Interactive map](https://josiahpark.github.io/stealth-non-lattice/)** (public, GitHub Pages): the same roadmap, where selecting an item shows its full
 statement, its Lean file, its verified theorems and what it needs.
 
 The picture is redrawn by CI after every verified build of `main`. Click it for the statements of the items

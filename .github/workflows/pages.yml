@@ -1,0 +1,53 @@
+name: Publish roadmap
+
+# Publishes the interactive roadmap (stealth-lean/docs) to GitHub Pages:
+# https://josiahpark.github.io/stealth-non-lattice/
+# The page reads ROADMAP.md and the verification status live from main, so it stays current.
+# Runs after each Lean verification run on main (whose status commits do not trigger
+# push workflows), on pushes that touch the roadmap, and on demand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "stealth-lean/docs/**"
+      - "stealth-lean/ROADMAP.md"
+      - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["Lean verification"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp stealth-lean/docs/roadmap.html _site/index.html
+          cp stealth-lean/docs/roadmap.html _site/roadmap.html
+          cp stealth-lean/docs/roadmap.svg _site/roadmap.svg
+          cp stealth-lean/docs/roadmap_config.json _site/roadmap_config.json
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

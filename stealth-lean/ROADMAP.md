@@ -13,7 +13,7 @@ CI then confirms on main. `- [-]` marks an item that is skipped or split.
 [docs/roadmap.svg](docs/roadmap.svg) is a picture of this file and [docs/roadmap.html](docs/roadmap.html) an
 interactive map of it; CI redraws both after every verification run (`tools/build_roadmap.py`, with the layout
 data of `docs/roadmap_config.json`), and the page also reads this file live from main when opened in a browser.
-Its external copy is the [claude.ai artifact](https://claude.ai/artifact/FhkMghsQM4tqQxUNSNoc6P), which the formalize task republishes after each change.
+The page is published publicly at [https://josiahpark.github.io/stealth-non-lattice/](https://josiahpark.github.io/stealth-non-lattice/) (GitHub Pages, redeployed after each verification run).
 [verification/STATUS.md](verification/STATUS.md) lists every theorem with its axioms.
 
 Layout: `StealthAudit.lean` (root, imports Mathlib only), `StealthAudit/Basic.lean` (shared definitions:

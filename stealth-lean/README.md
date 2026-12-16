@@ -2,7 +2,7 @@
 
 [![Roadmap: which results of the paper are proved in Lean, and the status of every work item](docs/roadmap.svg)](ROADMAP.md)
 
-**[Interactive map](https://claude.ai/artifact/FhkMghsQM4tqQxUNSNoc6P)** (external link, claude.ai). The picture is redrawn by CI after every verified build of
+**[Interactive map](https://josiahpark.github.io/stealth-non-lattice/)** (public, GitHub Pages). The picture is redrawn by CI after every verified build of
 `main`. Statements of the items: [ROADMAP.md](ROADMAP.md). Every theorem with its axioms:
 [verification/STATUS.md](verification/STATUS.md).
 
@@ -57,9 +57,9 @@ which items are done and which is next; an hourly formalize task takes the first
 only when `lake build` and `axiom_audit.py` pass.
 
 [`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
-[`docs/roadmap.html`](docs/roadmap.html) is the interactive version of the same map. Its external copy is the
-[claude.ai artifact](https://claude.ai/artifact/FhkMghsQM4tqQxUNSNoc6P), republished by the hourly formalize task whenever the roadmap changes
-(`tools/artifact_page.py` writes the copy; the artifact shows the snapshot it was published with). It follows the
+[`docs/roadmap.html`](docs/roadmap.html) is the interactive version of the same map. It is published at
+[https://josiahpark.github.io/stealth-non-lattice/](https://josiahpark.github.io/stealth-non-lattice/) by `../.github/workflows/pages.yml` after every verification run on `main`, and reads the
+roadmap and status live from `main` when opened. (`tools/artifact_page.py` still writes the older claude.ai copy.) It follows the
 style of
 [steklov-lean](https://github.com/JosiahPark/steklov-lean) and
 [balian-low-asymptotics-hermitian-optimality](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality):
